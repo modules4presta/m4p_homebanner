@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="m4p_homebanner.php" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="a7ad011e827ecef189651d0745106c52">
+        <source>A large photo banner and link tiles on the home page, separately for guests and signed-in customers.</source>
+        <target state="final">A large photo banner and link tiles on the home page, separately for guests and signed-in customers.</target>
+      </trans-unit>
+      <trans-unit id="a8c3674caed4bee79b502d963444df69">
+        <source>Banner title</source>
+        <target state="final">Banner title</target>
+      </trans-unit>
+      <trans-unit id="31a3e70aaa79153beba73f1ffef86a99">
+        <source>Button address</source>
+        <target state="final">Button address</target>
+      </trans-unit>
+      <trans-unit id="111082bb18b636c4493e0370dce09f00">
+        <source>Button text</source>
+        <target state="final">Button text</target>
+      </trans-unit>
+      <trans-unit id="25aab473230b6a26cc3fc6c8f27cf877">
+        <source>Dark background</source>
+        <target state="final">Dark background</target>
+      </trans-unit>
+      <trans-unit id="1bd8c580c7983c95dd63d446dcd50b7d">
+        <source>Empty: the tile is hidden.</source>
+        <target state="final">Empty: the tile is hidden.</target>
+      </trans-unit>
+      <trans-unit id="f9ae5e5c44e59f94680af569879f704a">
+        <source>Everyone</source>
+        <target state="final">Everyone</target>
+      </trans-unit>
+      <trans-unit id="787f82b093280bcb87901ea228d7b083">
+        <source>Guests only</source>
+        <target state="final">Guests only</target>
+      </trans-unit>
+      <trans-unit id="ac1ed050dde27e082ccc0b556a303815">
+        <source>Home banners</source>
+        <target state="final">Home banners</target>
+      </trans-unit>
+      <trans-unit id="14ee481c5866748b2892ad40e0e3d007">
+        <source>JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider. Keep the subject on the right – the text sits on the left part.</source>
+        <target state="final">JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider. Keep the subject on the right – the text sits on the left part.</target>
+      </trans-unit>
+      <trans-unit id="07d2f7fa843bc12df7c64edf6fb3b04d">
+        <source>Kicker</source>
+        <target state="final">Kicker</target>
+      </trans-unit>
+      <trans-unit id="825afe32d1bd35dc2a08afd6ffc58ace">
+        <source>Large banner</source>
+        <target state="final">Large banner</target>
+      </trans-unit>
+      <trans-unit id="f6968f35dcea5a6f0f57de785fe0e734">
+        <source>Link address</source>
+        <target state="final">Link address</target>
+      </trans-unit>
+      <trans-unit id="63a11faa3a692d4e00fa8e03bbe8a0d6">
+        <source>Link text</source>
+        <target state="final">Link text</target>
+      </trans-unit>
+      <trans-unit id="bafd7322c6e97d25b6299b5d6fe8920b">
+        <source>No</source>
+        <target state="final">No</target>
+      </trans-unit>
+      <trans-unit id="791bb3bd82627013d3cb13f1ee815234">
+        <source>One word above the title, e.g. "Season".</source>
+        <target state="final">One word above the title, e.g. "Season".</target>
+      </trans-unit>
+      <trans-unit id="c03d53b70feba4ea842510abecd6c45e">
+        <source>Photo</source>
+        <target state="final">Photo</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target state="final">Save</target>
+      </trans-unit>
+      <trans-unit id="7b058d2a2bc435374b0243f59844e3b1">
+        <source>Section title</source>
+        <target state="final">Section title</target>
+      </trans-unit>
+      <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
+        <source>Settings saved.</source>
+        <target state="final">Settings saved.</target>
+      </trans-unit>
+      <trans-unit id="7a34f5aa4389612212f246b0322ed226">
+        <source>Signed-in customers only</source>
+        <target state="final">Signed-in customers only</target>
+      </trans-unit>
+      <trans-unit id="9dffbf69ffba8bc38bc4e01abf4b1675">
+        <source>Text</source>
+        <target state="final">Text</target>
+      </trans-unit>
+      <trans-unit id="e74e835003b1e524291f94d5a4906f8f">
+        <source>The current photo stays until you choose a new one.</source>
+        <target state="final">The current photo stays until you choose a new one.</target>
+      </trans-unit>
+      <trans-unit id="3611e962b86970244a9123d878666ab2">
+        <source>The photo was not saved. Try another file.</source>
+        <target state="final">The photo was not saved. Try another file.</target>
+      </trans-unit>
+      <trans-unit id="d6a93c79a4e9d76618666509cdb4463f">
+        <source>The photo was not uploaded. Choose a JPG, PNG or WEBP file up to 8 MB.</source>
+        <target state="final">The photo was not uploaded. Choose a JPG, PNG or WEBP file up to 8 MB.</target>
+      </trans-unit>
+      <trans-unit id="ec045bdbee6d03ce0e6700a57b26bc92">
+        <source>This is not a photo. Choose a JPG, PNG or WEBP file.</source>
+        <target state="final">This is not a photo. Choose a JPG, PNG or WEBP file.</target>
+      </trans-unit>
+      <trans-unit id="8fb0f8457fcc32a4072e40359f3a7462">
+        <source>Tile %number%</source>
+        <target state="final">Tile %number%</target>
+      </trans-unit>
+      <trans-unit id="b78a3223503896721cca1303f776159b">
+        <source>Title</source>
+        <target state="final">Title</target>
+      </trans-unit>
+      <trans-unit id="8e35d39821a153c0bb16e9d0bbafdcd5">
+        <source>Who sees the tile</source>
+        <target state="final">Who sees the tile</target>
+      </trans-unit>
+      <trans-unit id="93cba07454f06a4a960172bbd6e2a435">
+        <source>Yes</source>
+        <target state="final">Yes</target>
+      </trans-unit>
+      <trans-unit id="fde8e576c1d0a974f9623b975789bc71">
+        <source>Shop view</source>
+        <target state="final">Shop view</target>
+      </trans-unit>
+      <trans-unit id="c53c5362210838f01a9c897ec34a42c0">
+        <source>Both views</source>
+        <target state="final">Both views</target>
+      </trans-unit>
+      <trans-unit id="44fc88bacd34c238d71913ef5dd626c3">
+        <source>Company view (B2B)</source>
+        <target state="final">Company view (B2B)</target>
+      </trans-unit>
+      <trans-unit id="35c86d9b38808af483afb9bc2741fb5b">
+        <source>Consumer view (B2C)</source>
+        <target state="final">Consumer view (B2C)</target>
+      </trans-unit>
+      <trans-unit id="2fc308660bf5ec9d1e7497d546a5a2b8">
+        <source>E.g. a tile about the account manager only in the company view. Works together with "Who sees the tile".</source>
+        <target state="final">E.g. a tile about the account manager only in the company view. Works together with "Who sees the tile".</target>
+      </trans-unit>
+      <trans-unit id="8cea612c50790347da43c6b343e16071">
+        <source>Consumer view (B2C) and guests</source>
+        <target state="final">Consumer view (B2C) and guests</target>
+      </trans-unit>
+      <trans-unit id="65d103b1484ef6bedfdab10065a9ca31">
+        <source>Contact place in statistics</source>
+        <target state="final">Contact place in statistics</target>
+      </trans-unit>
+      <trans-unit id="26f464bd3fcfc52cd7d8a37d857bc3b3">
+        <source>Optional. The name of the contact place your analytics counts, e.g. account_manager. Empty: the tile is not counted.</source>
+        <target state="final">Optional. The name of the contact place your analytics counts, e.g. account_manager. Empty: the tile is not counted.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
