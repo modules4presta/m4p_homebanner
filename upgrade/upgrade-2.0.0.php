@@ -1,4 +1,5 @@
 <?php
+
 /**
  * m4p_homebanner
  *
@@ -23,7 +24,7 @@ function upgrade_module_2_0_0($module): bool
     if ($title !== '' && !Configuration::get('M4P_HB_TILE_1_TITLE')) {
         Configuration::updateValue('M4P_HB_TILE_1_TITLE', $title);
         Configuration::updateValue('M4P_HB_TILE_1_TEXT', (string) Configuration::get('M4P_HB_SUB'));
-        Configuration::updateValue('M4P_HB_TILE_1_LINK_TEXT', trim((string) Configuration::get('M4P_HB_LINK_TEXT'), " →"));
+        Configuration::updateValue('M4P_HB_TILE_1_LINK_TEXT', trim((string) Configuration::get('M4P_HB_LINK_TEXT'), ' →'));
         Configuration::updateValue('M4P_HB_TILE_1_LINK_URL', (string) Configuration::get('M4P_HB_LINK_URL'));
         Configuration::updateValue('M4P_HB_TILE_1_AUDIENCE', 'all');
         Configuration::updateValue('M4P_HB_TITLE', '');

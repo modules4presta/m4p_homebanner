@@ -1,4 +1,5 @@
 <?php
+
 /**
  * m4p_homebanner
  *
