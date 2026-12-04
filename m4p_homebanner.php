@@ -19,6 +19,9 @@ class M4p_Homebanner extends Module
     private const TILES = 3;
     private const BANNER_FIELDS = ['SECTION_TITLE', 'KICKER', 'TITLE', 'TEXT', 'CTA_TEXT', 'CTA_URL'];
     private const TILE_FIELDS = ['TITLE', 'TEXT', 'LINK_TEXT', 'LINK_URL', 'AUDIENCE', 'VIEW', 'DARK', 'PLACEMENT'];
+    /** Fields with one value per language: the texts and the link addresses. */
+    private const LANG_BANNER_FIELDS = ['SECTION_TITLE', 'KICKER', 'TITLE', 'TEXT', 'CTA_TEXT', 'CTA_URL'];
+    private const LANG_TILE_FIELDS = ['TITLE', 'TEXT', 'LINK_TEXT', 'LINK_URL'];
     private const AUDIENCES = ['all', 'guest', 'customer'];
     private const VIEW_BOTH = 'both';
     private const VIEW_B2C_GUESTS = 'b2c_guests';
@@ -32,7 +35,7 @@ class M4p_Homebanner extends Module
     {
         $this->name = 'm4p_homebanner';
         $this->tab = 'front_office_features';
-        $this->version = '2.0.0';
+        $this->version = '2.1.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -80,11 +83,38 @@ class M4p_Homebanner extends Module
         return $keys;
     }
 
+    /** @return string[] */
+    private function langKeys(): array
+    {
+        $keys = array_map(fn (string $field): string => 'M4P_HB_' . $field, self::LANG_BANNER_FIELDS);
+        foreach (range(1, self::TILES) as $i) {
+            foreach (self::LANG_TILE_FIELDS as $field) {
+                $keys[] = "M4P_HB_TILE_{$i}_{$field}";
+            }
+        }
+
+        return $keys;
+    }
+
+    private function text(string $key): string
+    {
+        return trim((string) Configuration::get($key, (int) $this->context->language->id));
+    }
+
     public function getContent(): string
     {
         $output = '';
         if (Tools::isSubmit('submitM4pHomebanner')) {
+            $langKeys = $this->langKeys();
             foreach ($this->configKeys() as $key) {
+                if (in_array($key, $langKeys, true)) {
+                    $values = [];
+                    foreach (Language::getIDs(false) as $idLang) {
+                        $values[(int) $idLang] = trim((string) Tools::getValue($key . '_' . $idLang));
+                    }
+                    Configuration::updateValue($key, $values);
+                    continue;
+                }
                 $value = trim((string) Tools::getValue($key));
                 if (substr($key, -9) === '_AUDIENCE' && !in_array($value, self::AUDIENCES, true)) {
                     $value = 'all';
@@ -190,12 +220,12 @@ class M4p_Homebanner extends Module
             'form' => [
                 'legend' => ['title' => $this->trans('Large banner', [], 'Modules.M4phomebanner.Admin'), 'icon' => 'icon-picture'],
                 'input' => [
-                    ['type' => 'text', 'name' => 'M4P_HB_SECTION_TITLE', 'label' => $this->trans('Section title', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => 'M4P_HB_KICKER', 'label' => $this->trans('Kicker', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('One word above the title, e.g. "Season".', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => 'M4P_HB_TITLE', 'label' => $this->trans('Banner title', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'textarea', 'name' => 'M4P_HB_TEXT', 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => 'M4P_HB_CTA_TEXT', 'label' => $this->trans('Button text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => 'M4P_HB_CTA_URL', 'label' => $this->trans('Button address', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_SECTION_TITLE', 'lang' => true, 'label' => $this->trans('Section title', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_KICKER', 'lang' => true, 'label' => $this->trans('Kicker', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('One word above the title, e.g. "Season".', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_TITLE', 'lang' => true, 'label' => $this->trans('Banner title', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'textarea', 'name' => 'M4P_HB_TEXT', 'lang' => true, 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_CTA_TEXT', 'lang' => true, 'label' => $this->trans('Button text', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_CTA_URL', 'lang' => true, 'label' => $this->trans('Button address', [], 'Modules.M4phomebanner.Admin')],
                     [
                         'type' => 'file', 'name' => 'M4P_HB_IMAGE', 'label' => $this->trans('Photo', [], 'Modules.M4phomebanner.Admin'),
                         'desc' => $this->trans('JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider. Keep the subject on the right – the text sits on the left part.', [], 'Modules.M4phomebanner.Admin')
@@ -209,10 +239,10 @@ class M4p_Homebanner extends Module
             $forms[] = ['form' => [
                 'legend' => ['title' => $this->trans('Tile %number%', ['%number%' => $i], 'Modules.M4phomebanner.Admin'), 'icon' => 'icon-th-large'],
                 'input' => [
-                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_TITLE", 'label' => $this->trans('Title', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('Empty: the tile is hidden.', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'textarea', 'name' => "M4P_HB_TILE_{$i}_TEXT", 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_TEXT", 'label' => $this->trans('Link text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_URL", 'label' => $this->trans('Link address', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_TITLE", 'lang' => true, 'label' => $this->trans('Title', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('Empty: the tile is hidden.', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'textarea', 'name' => "M4P_HB_TILE_{$i}_TEXT", 'lang' => true, 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_TEXT", 'lang' => true, 'label' => $this->trans('Link text', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_URL", 'lang' => true, 'label' => $this->trans('Link address', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'select', 'name' => "M4P_HB_TILE_{$i}_AUDIENCE", 'label' => $this->trans('Who sees the tile', [], 'Modules.M4phomebanner.Admin'), 'options' => ['query' => $audiences, 'id' => 'id', 'name' => 'name']],
                     [
                         'type' => 'select', 'name' => "M4P_HB_TILE_{$i}_VIEW", 'label' => $this->trans('Shop view', [], 'Modules.M4phomebanner.Admin'),
@@ -234,13 +264,22 @@ class M4p_Homebanner extends Module
 
         $helper = new HelperForm();
         $helper->module = $this;
-        $helper->default_form_language = (int) $this->context->language->id;
+        $helper->default_form_language = (int) Configuration::get('PS_LANG_DEFAULT');
+        $helper->allow_employee_form_lang = (int) Configuration::get('PS_BO_ALLOW_EMPLOYEE_FORM_LANG');
+        $helper->languages = $this->context->controller->getLanguages();
         $helper->submit_action = 'submitM4pHomebanner';
         $helper->currentIndex = $this->context->link->getAdminLink('AdminModules', false)
             . '&configure=' . $this->name . '&tab_module=' . $this->tab . '&module_name=' . $this->name;
         $helper->token = Tools::getAdminTokenLite('AdminModules');
+        $langKeys = $this->langKeys();
         foreach ($this->configKeys() as $key) {
-            $helper->tpl_vars['fields_value'][$key] = Configuration::get($key);
+            if (!in_array($key, $langKeys, true)) {
+                $helper->tpl_vars['fields_value'][$key] = Configuration::get($key);
+                continue;
+            }
+            foreach (Language::getIDs(false) as $idLang) {
+                $helper->tpl_vars['fields_value'][$key][(int) $idLang] = Configuration::get($key, (int) $idLang);
+            }
         }
         foreach (range(1, self::TILES) as $i) {
             $helper->tpl_vars['fields_value']["M4P_HB_TILE_{$i}_VIEW"] = $this->tileView($i);
@@ -266,7 +305,7 @@ class M4p_Homebanner extends Module
         $shopView = $this->shopView();
         $tiles = [];
         foreach (range(1, self::TILES) as $i) {
-            $title = (string) Configuration::get("M4P_HB_TILE_{$i}_TITLE");
+            $title = $this->text("M4P_HB_TILE_{$i}_TITLE");
             $audience = (string) Configuration::get("M4P_HB_TILE_{$i}_AUDIENCE") ?: 'all';
             $visible = $audience === 'all' || ($audience === 'customer') === $isCustomer;
             $view = $this->tileView($i);
@@ -277,25 +316,25 @@ class M4p_Homebanner extends Module
             }
             $tiles[] = [
                 'title' => $title,
-                'text' => (string) Configuration::get("M4P_HB_TILE_{$i}_TEXT"),
-                'link_text' => (string) Configuration::get("M4P_HB_TILE_{$i}_LINK_TEXT"),
-                'link_url' => (string) Configuration::get("M4P_HB_TILE_{$i}_LINK_URL"),
+                'text' => $this->text("M4P_HB_TILE_{$i}_TEXT"),
+                'link_text' => $this->text("M4P_HB_TILE_{$i}_LINK_TEXT"),
+                'link_url' => $this->text("M4P_HB_TILE_{$i}_LINK_URL"),
                 'dark' => (bool) Configuration::get("M4P_HB_TILE_{$i}_DARK"),
                 'placement' => (string) Configuration::get("M4P_HB_TILE_{$i}_PLACEMENT"),
             ];
         }
-        $title = (string) Configuration::get('M4P_HB_TITLE');
+        $title = $this->text('M4P_HB_TITLE');
         if ($title === '' && $tiles === []) {
             return '';
         }
 
         $this->context->smarty->assign('m4p_hb', [
-            'section_title' => (string) Configuration::get('M4P_HB_SECTION_TITLE'),
-            'kicker' => (string) Configuration::get('M4P_HB_KICKER'),
+            'section_title' => $this->text('M4P_HB_SECTION_TITLE'),
+            'kicker' => $this->text('M4P_HB_KICKER'),
             'title' => $title,
-            'text' => (string) Configuration::get('M4P_HB_TEXT'),
-            'cta_text' => (string) Configuration::get('M4P_HB_CTA_TEXT'),
-            'cta_url' => (string) Configuration::get('M4P_HB_CTA_URL'),
+            'text' => $this->text('M4P_HB_TEXT'),
+            'cta_text' => $this->text('M4P_HB_CTA_TEXT'),
+            'cta_url' => $this->text('M4P_HB_CTA_URL'),
             'image' => $this->imageSources(),
             'tiles' => $tiles,
         ]);

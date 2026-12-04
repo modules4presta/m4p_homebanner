@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-04
+
+### Added
+- The banner and tile texts and link addresses are entered per language: every text field of the settings
+  form has a language selector, and the home page shows the values of the visitor's language.
+- `upgrade/upgrade-2.1.0.php` stores each existing text and link address as the value of every language of
+  the shop; values already saved per language are left as they are.
+
 ## [2.0.0] - 2026-11-19
 
 ### Added

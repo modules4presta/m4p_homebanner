@@ -28,6 +28,7 @@ title, text and button) and up to three link tiles.
 ### Key features
 
 - **Large banner** – kicker, title, text, button and an uploaded photo
+- **Texts per language** – every text and link address of the banner and the tiles is entered per language
 - **Tiles** – title, text and link; light or dark; audience: everyone, guests or signed-in customers
 - **Images in the shop's formats** – the photo is stored in every format set in `PS_IMAGE_FORMAT`, under `img/m4p_homebanner/`
 - **Upload checks** – the file type is read from its content, up to 8 MB
@@ -63,7 +64,7 @@ Upload limits come from PHP (`upload_max_filesize`, `post_max_size`) as well as 
 
 | Setting | Description |
 |---|---|
-| **Section title** | Optional heading above the banner and tiles. |
+| **Section title** | Optional heading above the banner and tiles. Texts and link addresses are entered per language; the home page shows the visitor's language. |
 | **Kicker, banner title, text** | The caption of the large banner. Without a title the banner is hidden. |
 | **Button text, button address** | The banner links to the button address. |
 | **Photo** | JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider, subject on the right. |
