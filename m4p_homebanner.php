@@ -14,6 +14,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once __DIR__ . '/classes/M4pHomebannerSeed.php';
+
 class M4p_Homebanner extends Module
 {
     private const TILES = 3;
@@ -35,7 +37,7 @@ class M4p_Homebanner extends Module
     {
         $this->name = 'm4p_homebanner';
         $this->tab = 'front_office_features';
-        $this->version = '2.1.0';
+        $this->version = '2.2.0';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -54,7 +56,9 @@ class M4p_Homebanner extends Module
 
     public function install(): bool
     {
-        return parent::install() && $this->registerHook(['displayHome', 'actionFrontControllerSetMedia']);
+        return parent::install()
+            && $this->registerHook(['displayHome', 'actionFrontControllerSetMedia'])
+            && M4pHomebannerSeed::run($this);
     }
 
     public function uninstall(): bool

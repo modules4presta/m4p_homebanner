@@ -2,7 +2,7 @@
 <module>
 	<name>m4p_homebanner</name>
 	<displayName><![CDATA[Banery na stronie głównej]]></displayName>
-	<version><![CDATA[2.1.0]]></version>
+	<version><![CDATA[2.2.0]]></version>
 	<description><![CDATA[Duży baner ze zdjęciem i kafle z linkami, osobno dla gości i zalogowanych klientów.]]></description>
 	<author><![CDATA[Modules4Presta]]></author>
 	<tab><![CDATA[front_office_features]]></tab>
