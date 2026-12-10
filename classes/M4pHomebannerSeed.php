@@ -74,11 +74,11 @@ class M4pHomebannerSeed
             foreach (self::TEXTS[$language['iso_code'] === 'pl' ? 'pl' : 'en'] as $key => $text) {
                 $values[$key][$idLang] = $text;
             }
-            $values['M4P_HB_CTA_URL'][$idLang] = $link->getPageLink('best-sales', true, $idLang);
-            $values['M4P_HB_TILE_1_LINK_URL'][$idLang] = Module::isEnabled('blockwishlist')
+            $values['M4P_HB_CTA_URL'][$idLang] = self::path($link->getPageLink('best-sales', true, $idLang));
+            $values['M4P_HB_TILE_1_LINK_URL'][$idLang] = self::path(Module::isEnabled('blockwishlist')
                 ? $link->getModuleLink('blockwishlist', 'lists', [], true, $idLang)
-                : $link->getPageLink('my-account', true, $idLang);
-            $values['M4P_HB_TILE_2_LINK_URL'][$idLang] = $link->getPageLink('history', true, $idLang);
+                : $link->getPageLink('my-account', true, $idLang));
+            $values['M4P_HB_TILE_2_LINK_URL'][$idLang] = self::path($link->getPageLink('history', true, $idLang));
         }
         foreach (self::TILE_SETTINGS as $tile => $settings) {
             foreach ($settings as $field => $value) {
@@ -95,5 +95,22 @@ class M4pHomebannerSeed
         $image = $module->writeImage(__DIR__ . '/../views/img/seed/banner.jpg');
 
         return $image === '' || Configuration::updateValue('M4P_HB_IMAGE', $image);
+    }
+
+    /**
+     * The address from the shop root without the domain, e.g. "/en/best-sellers"; the module adds the shop
+     * address when it shows the link.
+     */
+    private static function path(string $url): string
+    {
+        $parts = parse_url($url);
+        $path = (string) ($parts['path'] ?? '/');
+        $shop = Context::getContext()->shop;
+        $root = rtrim($shop->physical_uri . $shop->virtual_uri, '/');
+        if ($root !== '' && strpos($path, $root . '/') === 0) {
+            $path = substr($path, strlen($root));
+        }
+
+        return $path . (isset($parts['query']) ? '?' . $parts['query'] : '');
     }
 }

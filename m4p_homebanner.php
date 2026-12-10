@@ -105,6 +105,20 @@ class M4p_Homebanner extends Module
         return trim((string) Configuration::get($key, (int) $this->context->language->id));
     }
 
+    /**
+     * A path from the shop root ("/best-sales") gets the current address of the shop, so it survives a move to
+     * another domain or folder; a full address is used as entered.
+     */
+    private function href(string $key): string
+    {
+        $url = $this->text($key);
+        if ($url === '' || $url[0] !== '/' || substr($url, 0, 2) === '//') {
+            return $url;
+        }
+
+        return rtrim($this->context->shop->getBaseURL(true), '/') . $url;
+    }
+
     public function getContent(): string
     {
         $output = '';
@@ -229,7 +243,7 @@ class M4p_Homebanner extends Module
                     ['type' => 'text', 'name' => 'M4P_HB_TITLE', 'lang' => true, 'label' => $this->trans('Banner title', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'textarea', 'name' => 'M4P_HB_TEXT', 'lang' => true, 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'text', 'name' => 'M4P_HB_CTA_TEXT', 'lang' => true, 'label' => $this->trans('Button text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => 'M4P_HB_CTA_URL', 'lang' => true, 'label' => $this->trans('Button address', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => 'M4P_HB_CTA_URL', 'lang' => true, 'label' => $this->trans('Button address', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('A full address or a path from the shop address, e.g. /new-products.', [], 'Modules.M4phomebanner.Admin')],
                     [
                         'type' => 'file', 'name' => 'M4P_HB_IMAGE', 'label' => $this->trans('Photo', [], 'Modules.M4phomebanner.Admin'),
                         'desc' => $this->trans('JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider. Keep the subject on the right – the text sits on the left part.', [], 'Modules.M4phomebanner.Admin')
@@ -246,7 +260,7 @@ class M4p_Homebanner extends Module
                     ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_TITLE", 'lang' => true, 'label' => $this->trans('Title', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('Empty: the tile is hidden.', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'textarea', 'name' => "M4P_HB_TILE_{$i}_TEXT", 'lang' => true, 'label' => $this->trans('Text', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_TEXT", 'lang' => true, 'label' => $this->trans('Link text', [], 'Modules.M4phomebanner.Admin')],
-                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_URL", 'lang' => true, 'label' => $this->trans('Link address', [], 'Modules.M4phomebanner.Admin')],
+                    ['type' => 'text', 'name' => "M4P_HB_TILE_{$i}_LINK_URL", 'lang' => true, 'label' => $this->trans('Link address', [], 'Modules.M4phomebanner.Admin'), 'desc' => $this->trans('A full address or a path from the shop address, e.g. /new-products.', [], 'Modules.M4phomebanner.Admin')],
                     ['type' => 'select', 'name' => "M4P_HB_TILE_{$i}_AUDIENCE", 'label' => $this->trans('Who sees the tile', [], 'Modules.M4phomebanner.Admin'), 'options' => ['query' => $audiences, 'id' => 'id', 'name' => 'name']],
                     [
                         'type' => 'select', 'name' => "M4P_HB_TILE_{$i}_VIEW", 'label' => $this->trans('Shop view', [], 'Modules.M4phomebanner.Admin'),
@@ -322,7 +336,7 @@ class M4p_Homebanner extends Module
                 'title' => $title,
                 'text' => $this->text("M4P_HB_TILE_{$i}_TEXT"),
                 'link_text' => $this->text("M4P_HB_TILE_{$i}_LINK_TEXT"),
-                'link_url' => $this->text("M4P_HB_TILE_{$i}_LINK_URL"),
+                'link_url' => $this->href("M4P_HB_TILE_{$i}_LINK_URL"),
                 'dark' => (bool) Configuration::get("M4P_HB_TILE_{$i}_DARK"),
                 'placement' => (string) Configuration::get("M4P_HB_TILE_{$i}_PLACEMENT"),
             ];
@@ -338,7 +352,7 @@ class M4p_Homebanner extends Module
             'title' => $title,
             'text' => $this->text('M4P_HB_TEXT'),
             'cta_text' => $this->text('M4P_HB_CTA_TEXT'),
-            'cta_url' => $this->text('M4P_HB_CTA_URL'),
+            'cta_url' => $this->href('M4P_HB_CTA_URL'),
             'image' => $this->imageSources(),
             'tiles' => $tiles,
         ]);
