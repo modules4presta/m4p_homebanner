@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-10
+
+### Added
+
+- A fresh install adds a photo banner leading to the best sellers and two link tiles (shopping lists and order
+  history), in Polish and English; a shop that already has a banner or tiles keeps them.
+- A button or link address can be a path from the shop address, e.g. `/new-products`; the home page adds the
+  current address of the shop, so the link keeps working after a move to another domain. The starting content uses
+  such paths.
+
 ## [2.1.0] - 2026-12-04
 
 ### Added

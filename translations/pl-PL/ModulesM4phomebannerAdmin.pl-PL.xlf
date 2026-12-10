@@ -54,6 +54,10 @@
         <source>Link address</source>
         <target state="final">Adres linku</target>
       </trans-unit>
+      <trans-unit id="432f6e48cbd24a49f2a77b3b8db88716">
+        <source>A full address or a path from the shop address, e.g. /new-products.</source>
+        <target state="final">Pełny adres albo ścieżka od adresu sklepu, np. /nowe-produkty.</target>
+      </trans-unit>
       <trans-unit id="63a11faa3a692d4e00fa8e03bbe8a0d6">
         <source>Link text</source>
         <target state="final">Tekst linku</target>

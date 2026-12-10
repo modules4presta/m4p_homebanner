@@ -33,7 +33,7 @@ function upgrade_module_2_1_0($module): bool
     $rows = $db->executeS(
         'SELECT c.`id_configuration`, c.`value` FROM `' . _DB_PREFIX_ . 'configuration` c'
         . ' WHERE c.`name` IN (' . implode(',', $names) . ')'
-        . ' AND NOT EXISTS (SELECT 1 FROM `' . _DB_PREFIX_ . 'configuration_lang` cl WHERE cl.`id_configuration` = c.`id_configuration`)'
+        . ' AND NOT EXISTS (SELECT 1 FROM `' . _DB_PREFIX_ . 'configuration_lang` cl WHERE cl.`id_configuration` = c.`id_configuration`)',
     );
 
     foreach ($rows ?: [] as $row) {
