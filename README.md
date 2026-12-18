@@ -1,8 +1,8 @@
 # Home Banners for PrestaShop 8 & 9
 
-**One large photo banner and up to three link tiles on the home page, each shown to everyone, to guests only or to signed-in customers only.**
+**One large photo banner and one to eight link tiles on the home page, each shown to everyone, to guests only or to signed-in customers only.**
 
-> **Meta description (155 chars):** PrestaShop home page banner with up to three link tiles, each for everyone, guests or signed-in customers. Free, MIT.
+> **Meta description (155 chars):** PrestaShop home page banner with one to eight link tiles, each for everyone, guests or signed-in customers. Free, MIT.
 
 ---
 
@@ -23,7 +23,7 @@ customers to what they use most.
 ## What the module does
 
 The module adds a section to `displayHome` with an optional title, a large photo banner (kicker,
-title, text and button) and up to three link tiles.
+title, text and button) and one to eight link tiles: two beside the banner, the next ones in rows of three.
 
 ### Key features
 
@@ -62,13 +62,18 @@ Upload limits come from PHP (`upload_max_filesize`, `post_max_size`) as well as 
 
 ## Configuration options
 
+The page opens with the module state: whether the section shows on the home page, whether the large banner shows and
+has a photo, and how many tiles have a title. **Large banner** holds the section title, the banner caption and the
+photo with a preview; **Tiles** lists the tiles as a folding list with their title, audience and shop view; a tile is added, moved
+up or down and removed there (three tiles at the start, one to eight).
+
 | Setting | Description |
 |---|---|
 | **Section title** | Optional heading above the banner and tiles. Texts and link addresses are entered per language; the home page shows the visitor's language. |
 | **Kicker, banner title, text** | The caption of the large banner. Without a title the banner is hidden. |
 | **Button text, button address** | The banner links to the button address. |
-| **Photo** | JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider, subject on the right. |
-| **Tile 1–3** | Title (empty hides the tile), text, link text and address, audience, shop view (both by default), contact place for analytics (optional, `data-cta-placement`), dark background. |
+| **Photo** | JPG, PNG or WEBP up to 8 MB, landscape 21:9 or wider, subject on the right. The current photo stays until a new one is chosen. |
+| **Tiles (1–8)** | Title (empty hides the tile), text, link text and address, audience, shop view (both by default), contact place for analytics (optional, `data-cta-placement`), dark background. |
 
 ## Frequently asked questions
 

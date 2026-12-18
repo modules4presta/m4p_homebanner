@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-15
+
+### Changed
+
+- New settings page: module header with state tiles (section, large banner and its photo, tiles), Large banner and
+  Tiles tabs, a photo field with a preview of the current photo, and a save bar that counts changed fields. The tiles
+  are a folding list showing each tile's title, audience and shop view.
+- One to eight tiles: a tile is added, moved and removed in the Tiles tab. A fresh install starts with three tiles
+  (shopping lists, order history, contact); `upgrade/upgrade-2.3.0.php` keeps the three tiles of an earlier version.
+- On the home page two tiles stand beside the banner and the next ones in rows of three; a shorter last row fills
+  the width.
+
 ## [2.2.0] - 2026-12-10
 
 ### Added

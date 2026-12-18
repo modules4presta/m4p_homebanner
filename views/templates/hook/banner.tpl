@@ -35,7 +35,7 @@
       </a>
     {/if}
     {foreach from=$m4p_hb.tiles item=tile}
-      <a class="m4p-hb__tile{if $tile.dark} m4p-hb__tile--dark{/if}" href="{$tile.link_url|escape:'html':'UTF-8'}"{if $tile.placement} data-cta-placement="{$tile.placement|escape:'html':'UTF-8'}" data-cta-kind="banner" data-cta-trigger="static"{/if}>
+      <a class="m4p-hb__tile{if $tile.dark} m4p-hb__tile--dark{/if}{if $tile.layout} {$tile.layout|escape:'html':'UTF-8'}{/if}" href="{$tile.link_url|escape:'html':'UTF-8'}"{if $tile.placement} data-cta-placement="{$tile.placement|escape:'html':'UTF-8'}" data-cta-kind="banner" data-cta-trigger="static"{/if}>
         <span class="m4p-hb__tile-body">
           <span class="m4p-hb__tile-title">{$tile.title|escape:'html':'UTF-8'}</span>
           {if $tile.text}<span class="m4p-hb__tile-text">{$tile.text|escape:'html':'UTF-8'}</span>{/if}

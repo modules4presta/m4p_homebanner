@@ -22,10 +22,6 @@
         <source>Dark background</source>
         <target state="final">Dark background</target>
       </trans-unit>
-      <trans-unit id="1bd8c580c7983c95dd63d446dcd50b7d">
-        <source>Empty: the tile is hidden.</source>
-        <target state="final">Empty: the tile is hidden.</target>
-      </trans-unit>
       <trans-unit id="f9ae5e5c44e59f94680af569879f704a">
         <source>Everyone</source>
         <target state="final">Everyone</target>
@@ -74,10 +70,6 @@
         <source>Photo</source>
         <target state="final">Photo</target>
       </trans-unit>
-      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
-        <source>Save</source>
-        <target state="final">Save</target>
-      </trans-unit>
       <trans-unit id="7b058d2a2bc435374b0243f59844e3b1">
         <source>Section title</source>
         <target state="final">Section title</target>
@@ -93,10 +85,6 @@
       <trans-unit id="9dffbf69ffba8bc38bc4e01abf4b1675">
         <source>Text</source>
         <target state="final">Text</target>
-      </trans-unit>
-      <trans-unit id="e74e835003b1e524291f94d5a4906f8f">
-        <source>The current photo stays until you choose a new one.</source>
-        <target state="final">The current photo stays until you choose a new one.</target>
       </trans-unit>
       <trans-unit id="3611e962b86970244a9123d878666ab2">
         <source>The photo was not saved. Try another file.</source>
@@ -157,6 +145,226 @@
       <trans-unit id="26f464bd3fcfc52cd7d8a37d857bc3b3">
         <source>Optional. The name of the contact place your analytics counts, e.g. account_manager. Empty: the tile is not counted.</source>
         <target state="final">Optional. The name of the contact place your analytics counts, e.g. account_manager. Empty: the tile is not counted.</target>
+      </trans-unit>
+      <trans-unit id="6ff29916f99fff9d2494d28e721ae77e">
+        <source>Banner</source>
+        <target>Banner</target>
+      </trans-unit>
+      <trans-unit id="f4ec5f57bd4d31b803312d873be40da9">
+        <source>Change</source>
+        <target>Change</target>
+      </trans-unit>
+      <trans-unit id="820dbd2b8f606aff866c0bbfb6b737c1">
+        <source>Changed</source>
+        <target>Changed</target>
+      </trans-unit>
+      <trans-unit id="2e44a5afa5ff6afd4479bc765f034763">
+        <source>Changed fields: %count%</source>
+        <target>Changed fields: %count%</target>
+      </trans-unit>
+      <trans-unit id="c112bb3542e98308d12d5ecb10a67abc">
+        <source>Changes</source>
+        <target>Changes</target>
+      </trans-unit>
+      <trans-unit id="92fbf0e5d97b8afd7e73126b52bdc4bb">
+        <source>Choose a file</source>
+        <target>Choose a file</target>
+      </trans-unit>
+      <trans-unit id="ec58bda32b801744b7e7b7b86a5122c1">
+        <source>Current photo</source>
+        <target>Current photo</target>
+      </trans-unit>
+      <trans-unit id="b9f5c797ebbf55adccdd8539a65a0241">
+        <source>Disabled</source>
+        <target>Disabled</target>
+      </trans-unit>
+      <trans-unit id="98313f623bb6f464b9a154eca0b99bf3">
+        <source>Discard changes</source>
+        <target>Discard changes</target>
+      </trans-unit>
+      <trans-unit id="5b6cf869265c13af8566f192b4ab3d2a">
+        <source>Documentation</source>
+        <target>Documentation</target>
+      </trans-unit>
+      <trans-unit id="ce2c8aed9c2fa0cfbed56cbda4d8bf07">
+        <source>Empty</source>
+        <target>Empty</target>
+      </trans-unit>
+      <trans-unit id="aaa64ffb7fd7fac45a954fbe05f82a97">
+        <source>Empty languages: %count%</source>
+        <target>Empty languages: %count%</target>
+      </trans-unit>
+      <trans-unit id="77760705b0499c302bc3f1c5a176c804">
+        <source>Empty: the section has no title.</source>
+        <target>Empty: the section has no title.</target>
+      </trans-unit>
+      <trans-unit id="00d23a76e43b46dae9ec7aa9dcbebb32">
+        <source>Enabled</source>
+        <target>Enabled</target>
+      </trans-unit>
+      <trans-unit id="b5575ccbb46aebc720b22100e45be3f1">
+        <source>Field language</source>
+        <target>Field language</target>
+      </trans-unit>
+      <trans-unit id="c18403eaa3188813f628bb7c917f03e8">
+        <source>Filled in</source>
+        <target>Filled in</target>
+      </trans-unit>
+      <trans-unit id="5999b8900bb8b90cfa1af137d355ff14">
+        <source>Fine</source>
+        <target>Fine</target>
+      </trans-unit>
+      <trans-unit id="6a26f548831e6a8c26bfbbd9f6ec61e0">
+        <source>Help</source>
+        <target>Help</target>
+      </trans-unit>
+      <trans-unit id="7acdf85c69cc3c5305456a293524386e">
+        <source>Hidden</source>
+        <target>Hidden</target>
+      </trans-unit>
+      <trans-unit id="a82be0f551b8708bc08eb33cd9ded0cf">
+        <source>Information</source>
+        <target>Information</target>
+      </trans-unit>
+      <trans-unit id="47ce62915ed55c7b8da0539e747b84a7">
+        <source>Module state</source>
+        <target>Module state</target>
+      </trans-unit>
+      <trans-unit id="160b8f6c778247b88e95f66ecc32985a">
+        <source>No photo</source>
+        <target>No photo</target>
+      </trans-unit>
+      <trans-unit id="daa6b483e9f6ca081ec7e0b4a352f9e9">
+        <source>Save changes</source>
+        <target>Save changes</target>
+      </trans-unit>
+      <trans-unit id="eedf6b8bfc83284c3294ec4b38188e8a">
+        <source>Saving…</source>
+        <target>Saving…</target>
+      </trans-unit>
+      <trans-unit id="3b4836a97d69d11cad15c98b1756d9a7">
+        <source>Section heading</source>
+        <target>Section heading</target>
+      </trans-unit>
+      <trans-unit id="4c41e0bd957698b58100a5c687d757d9">
+        <source>Select all</source>
+        <target>Select all</target>
+      </trans-unit>
+      <trans-unit id="42ffc0d055dd635b2658500500851838">
+        <source>Selected %checked% of %total%</source>
+        <target>Selected %checked% of %total%</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="a1921ede72e1b8f5c0a39c77ad1865b4">
+        <source>Shown</source>
+        <target>Shown</target>
+      </trans-unit>
+      <trans-unit id="67c91fe1d7936fe255c75c2c688a4af5">
+        <source>The section is not shown</source>
+        <target>The section is not shown</target>
+      </trans-unit>
+      <trans-unit id="092671d6fbcfa9171424fcc805c6ac4a">
+        <source>Up to date</source>
+        <target>Up to date</target>
+      </trans-unit>
+      <trans-unit id="0d86333ae2b21542e7f43adba70744af">
+        <source>Updates: not checked</source>
+        <target>Updates: not checked</target>
+      </trans-unit>
+      <trans-unit id="fdba4746e8ed1ba8694393b0be6848c3">
+        <source>of %total%</source>
+        <target>of %total%</target>
+      </trans-unit>
+      <trans-unit id="83cb5b4f508d836f2b84b9e856a4f487">
+        <source>Version %version% available</source>
+        <target>Version %version% available</target>
+      </trans-unit>
+      <trans-unit id="fa748edc7fc521b3e4fafe965fac7379">
+        <source>Banner photo</source>
+        <target>Banner photo</target>
+      </trans-unit>
+      <trans-unit id="dbc3b277e60375165ca669b4e936296c">
+        <source>Fill in the banner title or a tile title</source>
+        <target>Fill in the banner title or a tile title</target>
+      </trans-unit>
+      <trans-unit id="8e22ac7180706c82a918e9ee8ae3e22c">
+        <source>No title – the tile is hidden</source>
+        <target>No title – the tile is hidden</target>
+      </trans-unit>
+      <trans-unit id="d72b3a0b306dc5ad46ab4cbace7b4d75">
+        <source>The banner has no photo</source>
+        <target>The banner has no photo</target>
+      </trans-unit>
+      <trans-unit id="66a0a16b492c8919de02476900f9e5de">
+        <source>The banner shows on a plain background.</source>
+        <target>The banner shows on a plain background.</target>
+      </trans-unit>
+      <trans-unit id="8a8934df69865beb7767fdab76ee9fcd">
+        <source>The other settings were saved.</source>
+        <target>The other settings were saved.</target>
+      </trans-unit>
+      <trans-unit id="a67f2c9d056f29b94521c17b838b9756">
+        <source>Tiles</source>
+        <target>Tiles</target>
+      </trans-unit>
+      <trans-unit id="d3bf82101a4868319d1d879bda74ef69">
+        <source>Tiles next to the banner</source>
+        <target>Tiles next to the banner</target>
+      </trans-unit>
+      <trans-unit id="a1bf5f62f2e74c37800c243a74f4fe3e">
+        <source>With a photo</source>
+        <target>With a photo</target>
+      </trans-unit>
+      <trans-unit id="c7a9573f6d483cd500e901a4978584e7">
+        <source>Without a banner title only the tiles are shown.</source>
+        <target>Without a banner title only the tiles are shown.</target>
+      </trans-unit>
+      <trans-unit id="777bdadca50fe348cc4a5d66c9164433">
+        <source>saved with the settings</source>
+        <target>saved with the settings</target>
+      </trans-unit>
+      <trans-unit id="7b19b37e7fc3dfe3c3e1ad5b84c7f565">
+        <source>Home page</source>
+        <target>Home page</target>
+      </trans-unit>
+      <trans-unit id="4ca85b15ad8b5dd6f21e10f2be351a7c">
+        <source>Section shown</source>
+        <target>Section shown</target>
+      </trans-unit>
+      <trans-unit id="7fb6efa2424344c83e2f9547666b1168">
+        <source>Section hidden</source>
+        <target>Section hidden</target>
+      </trans-unit>
+      <trans-unit id="17fa09505e892ffc50cde4430d04b019">
+        <source>A large banner with a photo and up to eight tiles with links on the home page.</source>
+        <target>A large banner with a photo and up to eight tiles with links on the home page.</target>
+      </trans-unit>
+      <trans-unit id="df97cc4158bed602241ded4fe03a1f97">
+        <source>Add tile</source>
+        <target>Add tile</target>
+      </trans-unit>
+      <trans-unit id="7e70d599faac8a9f35cf80a741eef9eb">
+        <source>From 1 to %max% tiles, shown in this order. A tile without a title is hidden.</source>
+        <target>From 1 to %max% tiles, shown in this order. A tile without a title is hidden.</target>
+      </trans-unit>
+      <trans-unit id="dd9f0c7e1bb3b749bd423e3544b4a8e3">
+        <source>Move down</source>
+        <target>Move down</target>
+      </trans-unit>
+      <trans-unit id="f77af7695f71323808f9b6e2795cde86">
+        <source>Move up</source>
+        <target>Move up</target>
+      </trans-unit>
+      <trans-unit id="b65d8b11d6ab923757127c2c9eb03f7d">
+        <source>Remove tile</source>
+        <target>Remove tile</target>
+      </trans-unit>
+      <trans-unit id="9897440b5f923ba27b2bef6f8abc5c3c">
+        <source>Tiles: %count% of %total%</source>
+        <target>Tiles: %count% of %total%</target>
       </trans-unit>
     </body>
   </file>

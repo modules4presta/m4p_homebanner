@@ -34,6 +34,9 @@ class M4pHomebannerSeed
             'M4P_HB_TILE_2_TITLE' => 'Historia zamówień',
             'M4P_HB_TILE_2_TEXT' => 'Wcześniejsze zamówienie powtórzysz jednym kliknięciem z historii na koncie.',
             'M4P_HB_TILE_2_LINK_TEXT' => 'Moje zamówienia',
+            'M4P_HB_TILE_3_TITLE' => 'Pytania o zamówienie',
+            'M4P_HB_TILE_3_TEXT' => 'Napisz albo zadzwoń, a pomożemy dobrać produkty i termin dostawy.',
+            'M4P_HB_TILE_3_LINK_TEXT' => 'Kontakt',
         ],
         'en' => [
             'M4P_HB_SECTION_TITLE' => 'Recommended',
@@ -47,6 +50,9 @@ class M4pHomebannerSeed
             'M4P_HB_TILE_2_TITLE' => 'Order history',
             'M4P_HB_TILE_2_TEXT' => 'Repeat an earlier order with one click from the history in your account.',
             'M4P_HB_TILE_2_LINK_TEXT' => 'My orders',
+            'M4P_HB_TILE_3_TITLE' => 'Questions about an order',
+            'M4P_HB_TILE_3_TEXT' => 'Write or call and we will help you choose products and a delivery date.',
+            'M4P_HB_TILE_3_LINK_TEXT' => 'Contact',
         ],
     ];
 
@@ -54,6 +60,7 @@ class M4pHomebannerSeed
     private const TILE_SETTINGS = [
         1 => ['AUDIENCE' => 'all', 'VIEW' => 'both', 'DARK' => 0],
         2 => ['AUDIENCE' => 'all', 'VIEW' => 'both', 'DARK' => 1],
+        3 => ['AUDIENCE' => 'all', 'VIEW' => 'both', 'DARK' => 0],
     ];
 
     /** @return bool false when a setting could not be saved */
@@ -79,7 +86,9 @@ class M4pHomebannerSeed
                 ? $link->getModuleLink('blockwishlist', 'lists', [], true, $idLang)
                 : $link->getPageLink('my-account', true, $idLang));
             $values['M4P_HB_TILE_2_LINK_URL'][$idLang] = self::path($link->getPageLink('history', true, $idLang));
+            $values['M4P_HB_TILE_3_LINK_URL'][$idLang] = self::path($link->getPageLink('contact', true, $idLang));
         }
+        $values['M4P_HB_TILES'] = count(self::TILE_SETTINGS);
         foreach (self::TILE_SETTINGS as $tile => $settings) {
             foreach ($settings as $field => $value) {
                 $values["M4P_HB_TILE_{$tile}_{$field}"] = $value;
